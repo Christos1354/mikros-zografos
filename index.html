@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Ο Μικρός Ζωγράφος</title>
+<meta name="theme-color" content="#fff6e9" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A8%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><span class="brand__icon">🎨</span><b>Ο Μικρός Ζωγράφος</b></div>
+  <nav class="tabs" role="tablist">
+    <button class="tab is-on" data-tab="magic" role="tab"><span>✨</span>Μαγική ζωγραφιά</button>
+    <button class="tab" data-tab="portrait" role="tab"><span>👩‍🎨</span>Μάθε πορτραίτο</button>
+    <button class="tab" data-tab="photo" role="tab"><span>📷</span>Καθάρισε φωτογραφία</button>
+    <button class="tab" data-tab="gallery" role="tab"><span>🖼️</span>Γκαλερί <i class="badge" id="galCount" hidden>0</i></button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ===================== ΜΑΓΙΚΗ ΖΩΓΡΑΦΙΑ ===================== -->
+<section class="studio" id="tab-magic">
+  <div class="topbar">
+    <div class="dd">
+      <button class="btn btn--worlds" id="worldsBtn" aria-haspopup="true">
+        🪄 Μαγικοί κόσμοι: <b id="worldNow">🐾 Ζωάκια</b> <i class="dd__arrow">▾</i>
+      </button>
+      <div class="dd__menu worlds" id="worlds" role="menu" aria-label="Μαγικοί κόσμοι" hidden></div>
+    </div>
+    <button class="btn btn--pencil" id="pencilBtn">✏️ Σκέτο μολύβι</button>
+  </div>
+
+  <div class="pencil-tools" id="pencilTools" hidden>
+    <div class="tool-group" id="pBrushes" aria-label="Πινέλα">
+      <button class="chip is-on" data-brush="pencil">✏️ Μολύβι</button>
+      <button class="chip" data-brush="marker">🖊️ Μαρκαδόρος</button>
+      <button class="chip" data-brush="crayon">🖍️ Κηρομπογιά</button>
+      <button class="chip" data-brush="spray">💨 Σπρέι</button>
+      <button class="chip" data-brush="neon">🌟 Νέον</button>
+      <button class="chip" data-brush="rainbow">🌈 Ουράνιο τόξο</button>
+      <button class="chip" data-brush="eraser">🧽 Γόμα</button>
+    </div>
+    <div class="tool-group" aria-label="Βοηθήματα">
+      <button class="chip" data-opt="mirror" title="Ό,τι ζωγραφίζεις αριστερά, γίνεται και δεξιά">🪞 Καθρέφτης</button>
+      <button class="chip" data-opt="ruler" title="Κάθε γραμμή γίνεται ίσια">📏 Χάρακας</button>
+      <button class="chip" data-opt="perfect" title="Κύκλοι, τρίγωνα, τετράγωνα γίνονται τέλεια">⭕ Τέλεια σχήματα</button>
+      <button class="chip" data-opt="fill" title="Τα κλειστά σχήματα γεμίζουν χρώμα">🪣 Γέμισμα</button>
+      <button class="chip" data-opt="grid" title="Τετραγωνάκια στο χαρτί">#️⃣ Τετράδιο</button>
+    </div>
+  </div>
+
+  <div class="stage stage--magic">
+    <canvas id="magicCanvas" width="1400" height="1000" aria-label="Καμβάς ζωγραφικής"></canvas>
+    <div class="hint-bubble" id="magicHint">Ζωγράφισε έναν κύκλο, ένα τρίγωνο, μια γραμμή ή μια τελεία… και δες τι θα γίνει! ✨</div>
+
+    <!-- διάλεξε ζωγραφιά για τη μεταμόρφωση -->
+    <div class="picker" id="tplPicker" hidden>
+      <div class="picker__card">
+        <div class="picker__head">
+          <h2>🪄 Οι γραμμές σου θα ταξιδέψουν και θα γίνουν…</h2>
+          <button class="btn btn--icon" id="tplClose" title="Κλείσε">✕</button>
+        </div>
+        <div class="picker__grid" id="tplGrid"></div>
+        <div class="row row--center">
+          <span class="small">Ταχύτητα:</span>
+          <button class="chip is-on" data-speed="slow">🐢 Αργά</button>
+          <button class="chip" data-speed="normal">🚶 Κανονικά</button>
+          <button class="chip" data-speed="fast">🐇 Γρήγορα</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toolbar toolbar--morph" id="morphBar" hidden>
+    <button class="btn" id="mPause">⏸ Παύση</button>
+    <button class="btn" id="mReplay">↺ Ξανά από την αρχή</button>
+    <button class="btn" id="mSpeed">🐢 Αργά</button>
+    <button class="btn btn--magic" id="mTrace" hidden>✏️ Ζωγράφισέ τη κι εσύ!</button>
+    <button class="btn" id="mSave" hidden>💾 Κράτα τη</button>
+    <button class="btn" id="mBack">✖ Πίσω στις γραμμές μου</button>
+    <button class="btn btn--reset" id="mReset" title="Σβήνει τα πάντα αμέσως">🔄 Από την αρχή</button>
+  </div>
+
+  <div class="toolbar" id="magicBar">
+    <div class="tool-group" id="magicColors" aria-label="Χρώμα"></div>
+    <div class="tool-group" id="magicSizes" aria-label="Πάχος">
+      <button class="size" data-size="8" title="Λεπτό"><i style="width:8px;height:8px"></i></button>
+      <button class="size is-on" data-size="14" title="Μεσαίο"><i style="width:14px;height:14px"></i></button>
+      <button class="size" data-size="24" title="Χοντρό"><i style="width:22px;height:22px"></i></button>
+    </div>
+    <div class="tool-group">
+      <button class="btn btn--wand" id="btnMorph">🪄 Γίνε ζωγραφιά!</button>
+      <button class="btn btn--magic" id="btnMoreMagic">✨ Κι άλλη μαγεία</button>
+      <button class="btn" id="btnGuideOff" hidden>🙈 Κρύψε τον οδηγό</button>
+      <button class="btn" id="btnRecolor">🎨 Νέα χρώματα</button>
+      <button class="btn" id="btnUndo">↶ Πίσω</button>
+      <button class="btn btn--reset" id="btnClear" title="Σβήνει τα πάντα αμέσως">🔄 Από την αρχή</button>
+      <button class="btn" id="btnMagicSave">💾 Κράτα τη</button>
+      <button class="btn btn--icon" id="btnSound" title="Ήχος">🔊</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ΠΟΡΤΡΑΙΤΟ ===================== -->
+<section class="studio" id="tab-portrait" hidden>
+  <div class="split">
+    <aside class="panel">
+      <div class="block">
+        <h2>1 · Διάλεξε ένα πρόσωπο</h2>
+        <button class="drop" id="pDrop">
+          <span class="drop__icon">🧑</span>
+          <b>Άνοιξε φωτογραφία</b>
+          <small>ή σύρε την εδώ · καλύτερα πρόσωπο από μπροστά</small>
+        </button>
+      </div>
+
+      <div id="pControls" hidden>
+        <div class="block">
+          <h2>2 · Βήμα-βήμα</h2>
+          <ol class="steps" id="pSteps">
+            <li data-step="1"><span>🥚</span>Το σχήμα του κεφαλιού</li>
+            <li data-step="2"><span>📏</span>Πού μπαίνουν μάτια, μύτη, στόμα</li>
+            <li data-step="3"><span>✏️</span>Οι γραμμές του προσώπου</li>
+            <li data-step="4"><span>🌗</span>Φως και σκιά</li>
+            <li data-step="5"><span>🎨</span>Το τελικό σκίτσο</li>
+          </ol>
+          <div class="tip" id="pTip"></div>
+        </div>
+
+        <div class="block">
+          <h2>3 · Βοηθήματα</h2>
+          <div class="row">
+            <button class="chip" id="pEyes">👀 Δείξε τα μάτια</button>
+            <button class="chip is-on" id="pGuides">📐 Γραμμές</button>
+            <button class="chip" id="pGrid">#️⃣ Πλέγμα</button>
+          </div>
+          <label class="slider"><span>Φωτογραφία από κάτω</span> <input type="range" id="pPhotoAlpha" min="0" max="100" value="30" /></label>
+          <label class="slider"><span>Λεπτομέρεια</span> <input type="range" id="pDetail" min="0" max="100" value="55" /></label>
+          <div class="row" id="pStyles">
+            <button class="chip is-on" data-style="pencil">✏️ Μολύβι</button>
+            <button class="chip" data-style="charcoal">⚫ Κάρβουνο</button>
+            <button class="chip" data-style="color">🖍️ Ξυλομπογιές</button>
+          </div>
+        </div>
+
+        <div class="block">
+          <h2>4 · Ζωγράφισε κι εσύ</h2>
+          <div class="row">
+            <button class="chip" id="pTrace">✍️ Ζωγράφισε από πάνω</button>
+            <button class="chip" id="pHide">🙈 Κρύψε το πρότυπο</button>
+          </div>
+          <div class="row">
+            <button class="btn btn--small" id="pTraceUndo">↶ Πίσω</button>
+            <button class="btn btn--small" id="pTraceClear">🗑 Σβήσε τις γραμμές μου</button>
+          </div>
+          <p class="small">Ή τύπωσέ το με πλέγμα και αντίγραψέ το σε χαρτί, τετράγωνο-τετράγωνο!</p>
+        </div>
+      </div>
+
+      <div class="panel__foot" id="pFoot" hidden>
+        <button class="btn btn--primary" id="pPrint">🖨️ Τύπωσε</button>
+        <button class="btn" id="pSave">💾 Κράτα το</button>
+        <button class="btn" id="pDownload">⬇️ Κατέβασε</button>
+      </div>
+    </aside>
+
+    <div class="stage stage--photo" id="pStage">
+      <canvas id="pCanvas" width="900" height="900"></canvas>
+      <div class="empty" id="pEmpty"><span>👩‍🎨</span>Άνοιξε μια φωτογραφία προσώπου και θα μάθουμε μαζί να ζωγραφίζουμε πορτραίτο, βήμα-βήμα.</div>
+      <div class="hint-bubble" id="pHint" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ΚΑΘΑΡΙΣΜΑ ===================== -->
+<section class="studio" id="tab-photo" hidden>
+  <div class="split">
+    <aside class="panel">
+      <div class="block">
+        <h2>1 · Διάλεξε φωτογραφία</h2>
+        <button class="drop" id="cDrop">
+          <span class="drop__icon">📷</span>
+          <b>Άνοιξε φωτογραφία</b>
+          <small>ή σύρε την εδώ · ή ⌘V</small>
+        </button>
+      </div>
+      <div id="cControls" hidden>
+        <div class="block">
+          <h2>2 · Καθάρισμα</h2>
+          <button class="btn btn--magic btn--wide" id="cAuto">✨ Καθάρισέ τη μόνο σου</button>
+          <p class="tip" id="cReport"></p>
+          <label class="slider"><span>☀️ Φως</span> <input type="range" id="cLight" min="-50" max="50" value="0" /></label>
+          <label class="slider"><span>🌈 Χρώμα</span> <input type="range" id="cColor" min="0" max="100" value="30" /></label>
+          <label class="slider"><span>🔍 Ευκρίνεια</span> <input type="range" id="cSharp" min="0" max="100" value="35" /></label>
+          <label class="slider"><span>🧽 Λείανση θορύβου</span> <input type="range" id="cSmooth" min="0" max="100" value="25" /></label>
+          <div class="row">
+            <button class="chip is-on" id="cWB">⚖️ Φυσικά χρώματα</button>
+            <button class="chip" id="cDust">🧹 Σκόνη &amp; γρατζουνιές</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel__foot" id="cFoot" hidden>
+        <button class="btn btn--primary" id="cDownload">⬇️ Κατέβασε</button>
+        <button class="btn" id="cSave">💾 Στη γκαλερί</button>
+        <button class="btn" id="cToPortrait">👩‍🎨 Κάν' το πορτραίτο</button>
+      </div>
+    </aside>
+    <div class="stage stage--photo" id="cStage">
+      <canvas id="cCanvas" width="900" height="700"></canvas>
+      <div class="empty" id="cEmpty"><span>📷</span>Άνοιξε μια φωτογραφία — θα τη φωτίσω, θα φτιάξω τα χρώματα και τη θολούρα.</div>
+      <div class="ba" id="cBA" hidden><span>◀ Πριν</span><span>Μετά ▶</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ΓΚΑΛΕΡΙ ===================== -->
+<section class="studio" id="tab-gallery" hidden>
+  <div class="gallery">
+    <h2>🖼️ Οι ζωγραφιές μου</h2>
+    <p class="small">Μένουν εδώ, στον υπολογιστή σου. Πάτησε μία για να τη δεις μεγάλη.</p>
+    <div class="empty empty--inline" id="gEmpty"><span>🎨</span>Ακόμη τίποτα. Πάτησε «💾 Κράτα τη» σε μια ζωγραφιά!</div>
+    <div class="grid" id="gGrid"></div>
+  </div>
+</section>
+
+</main>
+
+<input type="file" id="fileInput" accept="image/*" hidden />
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal__card">
+    <img id="modalImg" alt="Η ζωγραφιά μου" />
+    <div class="row row--end">
+      <button class="btn btn--primary" id="mDownload">⬇️ Κατέβασε</button>
+      <button class="btn btn--danger" id="mDelete">🗑 Σβήσε</button>
+      <button class="btn" id="mClose">✕ Κλείσε</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/magic.js"></script>
+<script src="js/worlds.js"></script>
+<script src="js/drawings.js"></script>
+<script src="js/morph.js"></script>
+<script src="js/imaging.js"></script>
+<script src="js/photo.js"></script>
+<script src="js/portrait.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
