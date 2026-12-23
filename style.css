@@ -299,3 +299,23 @@ main { flex: 1; display: flex; flex-direction: column; padding: 0 18px 18px; min
   .stage--magic canvas { width: 100%; max-height: none; }
   .tab { font-size: 14px; padding: 8px 12px; }
 }
+
+/* κινητό: όλα χωράνε στο πλάτος της οθόνης · 23-12-2026 */
+@media (max-width: 600px) {
+  .top { padding: 10px 12px; gap: 10px; }
+  main { padding: 0 12px 14px; }
+  .topbar { flex-wrap: wrap; gap: 8px; }
+  .topbar .dd { flex: 1 1 100%; }
+  .btn--worlds, .btn--pencil { width: 100%; font-size: 16px; padding: 12px 10px; white-space: normal; }
+  .dd__menu.worlds { width: 100%; grid-template-columns: 1fr 1fr; }
+  .hint-bubble { width: 92%; max-width: 92%; border-radius: 20px; padding: 8px 14px; }
+}
+/* κινητό και ταμπλέτα: η σελίδα κυλά, τίποτα δεν σκεπάζει τα κουμπιά */
+@media (max-width: 900px) {
+  html, body { height: auto; }
+  main, .studio, .split { flex: none; min-height: auto; }
+  .stage { flex: none; min-height: auto; }
+  .stage--photo { min-height: 45vh; }
+  .panel { overflow: visible; }
+  .stage--magic canvas, .studio:has(#pencilTools:not([hidden])) .stage--magic canvas { width: 100%; max-height: none; }
+}
