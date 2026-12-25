@@ -1,5 +1,5 @@
 /* =====================================================================
-   Μάθε πορτραίτο
+   Μάθε πορτρέτο
    Από μια φωτογραφία προσώπου φτιάχνει σκίτσο και διδάσκει βήμα-βήμα:
    1) το αυγό του κεφαλιού, 2) οι αναλογίες (μάτια στη μέση, 5 μάτια
    πλάτος, μύτη, στόμα, αυτιά), 3) οι γραμμές, 4) φως-σκιά σε 3 τόνους,
@@ -338,7 +338,7 @@
     document.body.appendChild(f);
     const doc = f.contentWindow.document;
     doc.open();
-    doc.write('<!doctype html><html><head><title>Πορτραίτο</title><style>@page{margin:12mm}body{margin:0;text-align:center}img{max-width:100%;max-height:96vh}</style></head><body><img src="' + url + '"></body></html>');
+    doc.write('<!doctype html><html><head><title>Πορτρέτο</title><style>@page{margin:12mm}body{margin:0;text-align:center}img{max-width:100%;max-height:96vh}</style></head><body><img src="' + url + '"></body></html>');
     doc.close();
     f.contentWindow.onafterprint = () => setTimeout(() => f.remove(), 500);
     setTimeout(() => { f.contentWindow.focus(); f.contentWindow.print(); }, 300);
@@ -412,7 +412,7 @@
       })
     );
     MZ.$("#pPrint").addEventListener("click", () => S.photo && printIt());
-    MZ.$("#pSave").addEventListener("click", () => S.photo && MZ.gallery.add(composed(), "👩‍🎨 Πορτραίτο · βήμα " + S.step));
+    MZ.$("#pSave").addEventListener("click", () => S.photo && MZ.gallery.add(composed(), "👩‍🎨 Πορτρέτο · βήμα " + S.step));
     MZ.$("#pDownload").addEventListener("click", () => S.photo && MZ.download(composed(), "portraito-vima-" + S.step, "png"));
   }
 

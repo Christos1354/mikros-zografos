@@ -178,7 +178,7 @@
     return out;
   }
 
-  /* ---------- σκίτσο για πορτραίτο ---------- */
+  /* ---------- σκίτσο για πορτρέτο ---------- */
   function grayLevels(img) {
     const [R, G, B] = planes(img);
     const L = luma(R, G, B);
